@@ -110,6 +110,15 @@ internal class EwsHttpWebRequest
     }
 
     /// <summary>
+    /// Abort all pending HTTP requests sent by this client.
+    /// </summary>
+    /// <remarks>Use this method to abort any outstanding requests that have not yet completed.</remarks>
+    public void Abort()
+    {
+        _httpClient.CancelPendingRequests();
+    }
+
+    /// <summary>
     ///     Returns a response from an Internet resource.
     /// </summary>
     /// <param name="headersOnly">Enables header only fetching</param>

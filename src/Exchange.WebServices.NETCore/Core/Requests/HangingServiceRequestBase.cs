@@ -295,7 +295,8 @@ internal abstract class HangingServiceRequestBase : ServiceRequestBase
             // Only cancel and wait for completion when we're cancelled externally.
             _tokenSource.Cancel();
 
-            _readTask?.GetAwaiter().GetResult();
+            _request.Abort();
+            _response.Close();
 
             Disconnect(HangingRequestDisconnectReason.UserInitiated, null);
         }
